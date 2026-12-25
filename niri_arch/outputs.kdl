@@ -5,7 +5,7 @@ output "DP-1" {
     position x=3072 y=0      // 主显示器位置
 }
 
-output "HDMI-A-1" {
+output "DP-3" {
     mode "3840x2160@59.982"  // 4K 60Hz显示器
     scale 1.25               // 125%缩放
     position x=0 y=0   // 位于主显示器左侧

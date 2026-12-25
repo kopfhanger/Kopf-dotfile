@@ -26,13 +26,10 @@
 
 ### 终端
 
-| 目录         | 说明                                          |
-| ------------ | --------------------------------------------- |
-| `foot/`      | **主力终端** — CPU 渲染，轻量快速                 |
-| `rio/`       | 备选终端 — GPU 加速，支持透明与模糊               |
-| `misc/wezterm/`   | 备选终端 — GPU 加速，Lua 配置，支持连字            |
-| `misc/kitty/`     | 备选终端 — 含 kitty-themes 主题包                 |
-| `misc/alacritty/` | 备选终端 — OpenGL 加速                            |
+| 目录              | 说明                                              |
+| ----------------- | ------------------------------------------------- |
+| `foot/`           | **主力终端** — CPU 渲染，轻量快速                 |
+| `rio/`            | **备选终端** — GPU 加速，已与 foot 配色/字体对齐  |
 
 ### 主题与外观
 
@@ -53,19 +50,19 @@
 
 | 目录    | 说明                                |
 | ------- | ----------------------------------- |
-| `zed/`  | Zed 编辑器配置 + 主题               |
-| `winc/` | Winc 编辑器配置                     |
-| `yazi/` | 终端文件管理器 (含插件/主题/快捷键) |
-| `nautilus/` | Nautilus 右键扩展 (Open in Zed / Winc) |
+| `zed/`      | Zed 编辑器配置 + 主题                                |
+| `winc/`     | Winc 编辑器配置                                      |
+| `yazi/`     | 终端文件管理器 (含插件/主题/快捷键)                  |
+| `nautilus/` | Nautilus 右键扩展 (Open in Zed / Winc / VS Code)     |
+| `com.tolaria.app/` | Tolaria 笔记设置（仅跟踪 `settings.json`）    |
 
 ### 系统工具
 
 | 目录                | 说明                    |
 | ------------------- | ----------------------- |
 | `btop/`             | 系统资源监控            |
-| `misc/cava/`             | 终端音频可视化          |
-| `misc/mpd/` + `misc/ncmpcpp/` | 音乐播放服务端 + 客户端 |
-| `misc/mpv/`              | 视频播放器配置          |
+| `fcitx5/`           | Fcitx5 输入法配置       |
+| `scripts/link.sh`   | 跨双机幂等软链部署脚本  |
 
 ### 其他
 
@@ -81,27 +78,44 @@
     git clone https://github.com/Kopfhanger/Kopf-dotfile ~/workspace/Kopf-dotfile
     ```
 
-2. **创建符号链接（整个文件夹级联）**
-
-    > ⚠️ 先备份原有的配置目录：`mv ~/.config/niri ~/.config/niri.bak`
+2. **运行幂等软链部署脚本（推荐）**
 
     ```bash
-    # 窗口管理器
+    cd ~/workspace/Kopf-dotfile
+    ./scripts/link.sh
+    ```
+
+    脚本会根据 `/etc/os-release` 自动区分系统：
+    - **CachyOS / NixOS 共享软链**：`noctalia/`、`foot/`、`rio/`、`fish/`、`zed/`、`winc/`、`yazi/`、`btop/`、`fastfetch/`、`fontconfig/`、`fcitx5/`、`com.tolaria.app/settings.json`、`nautilus/extensions/open-in-editors.py`。
+    - **NixOS** 自动跳过 `~/.config/niri`（由 `nixos/home.nix` 的 `home.file` 管理）；已有非软链目标会自动带时间戳备份。
+
+3. **或手动创建符号链接**
+
+    > ⚠️ 若目标已存在，先备份原有配置目录，例如：`mv ~/.config/niri ~/.config/niri.bak`
+
+    ```bash
+    # 窗口管理器（NixOS 由 Home Manager 管理，可跳过）
     ln -sfn ~/workspace/Kopf-dotfile/niri       ~/.config/niri
 
-    # Noctalia
+    # Noctalia & 外观
     ln -sfn ~/workspace/Kopf-dotfile/noctalia   ~/.config/noctalia
+    ln -sfn ~/workspace/Kopf-dotfile/fontconfig ~/.config/fontconfig
+    ln -sfn ~/workspace/Kopf-dotfile/fcitx5     ~/.config/fcitx5
 
     # 终端
     ln -sfn ~/workspace/Kopf-dotfile/foot       ~/.config/foot
+    ln -sfn ~/workspace/Kopf-dotfile/rio        ~/.config/rio
 
     # Shell
     ln -sfn ~/workspace/Kopf-dotfile/fish       ~/.config/fish
 
-    # 编辑器与文件管理
+    # 编辑器、笔记与文件管理
     ln -sfn ~/workspace/Kopf-dotfile/zed        ~/.config/zed
     ln -sfn ~/workspace/Kopf-dotfile/winc       ~/.config/winc
     ln -sfn ~/workspace/Kopf-dotfile/yazi       ~/.config/yazi
+    mkdir -p ~/.config/com.tolaria.app
+    ln -sfn ~/workspace/Kopf-dotfile/com.tolaria.app/settings.json \
+        ~/.config/com.tolaria.app/settings.json
     mkdir -p ~/.local/share/nautilus-python/extensions
     ln -sfn ~/workspace/Kopf-dotfile/nautilus/extensions/open-in-editors.py \
         ~/.local/share/nautilus-python/extensions/open-in-editors.py
@@ -114,7 +128,7 @@
     ln -sfn ~/workspace/Kopf-dotfile/misc/hyprland   ~/.config/hypr
     ```
 
-3. **安装必要依赖**
+4. **安装必要依赖**
     ```bash
     # 终端
     sudo pacman -S foot

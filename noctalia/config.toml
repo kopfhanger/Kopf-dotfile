@@ -1,5 +1,5 @@
 # Noctalia v5 配置文件
-# 从 v4 (noctalia-shell) 移植，2025-07；已适配 5.0.0_beta.8（2026-08）
+# 从 v4 (noctalia-shell) 移植，2025-07；已适配 5.0.0_beta.8（2026-08），并同步台式机 v5.8.0 设置（2026-12）
 # 参考: https://docs.noctalia.dev/noctalia/
 
 # ── Shell ─────────────────────────────────────────────────────────────────────
@@ -40,12 +40,13 @@ clipboard_placement      = "floating"
 control_center_placement = "attached"
 wallpaper_placement      = "attached"
 session_placement        = "attached"
+open_near_click_control_center = true
 
 [shell.launcher]
 categories    = true
 show_icons    = true
 compact       = false
-app_grid      = false
+app_grid      = true
 sort_by_usage = true
 provider_prefix = "/"
 
@@ -75,7 +76,7 @@ blacklist = []
 enabled             = true
 fill_mode           = "crop"
 fill_color          = "#000000"
-transition          = ["fade", "disc", "stripes", "wipe", "pixelate", "honeycomb"]
+transition          = ["fade", "disc", "stripes", "wipe", "honeycomb"]
 transition_duration = 1500
 edge_smoothness     = 0.05
 directory           = "~/Pictures/Wallpapers"
@@ -92,10 +93,11 @@ recursive        = true
 # ── Theme ─────────────────────────────────────────────────────────────────────
 
 [theme]
-mode         = "dark"
-source       = "builtin"
-builtin      = "Noctalia"
-pure_black_dark = false
+mode              = "dark"
+source            = "community"
+builtin           = "Noctalia"
+community_palette = "ADW"
+pure_black_dark   = false
 
 [theme.templates]
 enable_builtin_templates            = false
@@ -226,24 +228,25 @@ tab_previous = ["shift+iso_left_tab"]
 # ── Bar ───────────────────────────────────────────────────────────────────────
 
 [bar.main]
-position           = "top"
-thickness          = 34
-background_opacity = 0.93
-radius             = 12
-margin_ends        = 5
-margin_edge        = 5
-padding            = 2
-widget_spacing     = 6
-scale              = 1.0
-shadow             = true
-auto_hide          = false
-reserve_space      = true
-capsule            = true
-capsule_opacity    = 1.0
+position             = "top"
+thickness            = 34
+background_opacity   = 0.93
+radius               = 0
+margin_ends          = 0
+margin_edge          = 0
+concave_edge_corners = false
+padding              = 2
+widget_spacing       = 6
+scale                = 1.0
+shadow               = true
+auto_hide            = false
+reserve_space        = true
+capsule              = true
+capsule_opacity      = 1.0
 
-start  = ["launcher", "wallpaper", "workspaces", "clock", "sysmon", "active_window", "media"]
-center = []
-end    = ["tray", "notifications", "battery", "volume", "brightness", "control-center", "session"]
+start  = ["launcher", "wallpaper", "clock", "sysmon", "temp", "ram", "active_window", "media", "audio_visualizer"]
+center = ["workspaces"]
+end    = ["network_tx", "network_rx", "tray", "notifications", "battery", "volume", "brightness", "screenshot", "control-center", "session"]
 
 # ── Widget: Launcher ──────────────────────────────────────────────────────────
 
@@ -265,14 +268,19 @@ empty_color             = "secondary"
 # ── Widget: Clock ─────────────────────────────────────────────────────────────
 
 [widget.clock]
-format         = "{:%H:%M ddd, MMM dd}"
-tooltip_format = "{:%H:%M ddd, MMM dd}"
+format         = "{:%H:%M 星期%a, %b%d日}"
+tooltip_format = "{:%H:%M 星期%a, %b%d日}"
 font_weight    = 400
 
 # ── Widget: System Monitor ────────────────────────────────────────────────────
 
 [widget.sysmon]
 stat        = "cpu_usage"
+
+# ── Widget: Temp ──────────────────────────────────────────────────────────────
+
+[widget.temp]
+stat        = "disk_used_pct"
 
 # ── Widget: Active Window ─────────────────────────────────────────────────────
 
@@ -284,10 +292,16 @@ stat        = "cpu_usage"
 [widget.media]
 # v5 可配置: art_size / min_length / max_length / title_scroll
 
+# ── Widget: Audio Visualizer ──────────────────────────────────────────────────
+
+[widget.audio_visualizer]
+centered = false
+mirrored = false
+
 # ── Widget: Tray ──────────────────────────────────────────────────────────────
 
 [widget.tray]
-drawer = true
+drawer = false
 pinned = []
 
 # ── Widget: Notifications ─────────────────────────────────────────────────────

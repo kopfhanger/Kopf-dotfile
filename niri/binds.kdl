@@ -3,7 +3,6 @@ binds {
     // -------- 启动器与系统应用 --------
     Mod+Return hotkey-overlay-title="打开 (Foot)" { spawn "foot"; }
     Mod+T hotkey-overlay-title="打开 (Rio)" { spawn "rio"; }
-    Mod+D hotkey-overlay-title="Fuzzel" { spawn "fuzzel"; }
     Mod+B hotkey-overlay-title="zen-browser" { spawn-sh "command -v zen-browser >/dev/null && exec zen-browser || exec zen"; }
     Mod+N hotkey-overlay-title="文件管理器 (Bennu / Nautilus)" { spawn-sh "command -v bennu >/dev/null && exec bennu || exec nautilus"; }
     Alt+J hotkey-overlay-title="区域截图" { spawn-sh "mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp)\" - | satty -f - --initial-tool=line --copy-command=wl-copy --actions-on-escape save-to-clipboard,exit --brush-smooth-history-size=5 --output-filename ~/Pictures/Screenshots/$(date '+%Y%m%d-%H:%M:%S').png"; }

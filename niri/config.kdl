@@ -41,7 +41,6 @@ environment {
     MOZ_ENABLE_WAYLAND "1"   // Firefox 使用 Wayland
     XDG_SESSION_TYPE "wayland"
     GDK_BACKEND "wayland"    // GTK 应用使用 Wayland
-    QT_QPA_PLATFORMTHEME "qt6ct" // Qt 主题引擎
     QT_QPA_PLATFORM "wayland;xcb" // Qt 平台插件
 
     // 终端设置
@@ -67,13 +66,6 @@ window-rule {
 debug {
     // 允许通知操作和窗口激活
     honor-xdg-activation-with-invalid-serial
-}
-
-// Firefox 窗口规则
-window-rule {
-    match title="Firefox"
-    open-on-workspace "c"
-    open-maximized true
 }
 
 // rio 窗口规则

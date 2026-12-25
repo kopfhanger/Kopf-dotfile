@@ -28,7 +28,6 @@ in
   home.packages = with pkgs;[
     appimage-run      # AppImage运行器
     nautilus          # 文件管理器
-    code-nautilus     # 在此打开code
     qq                # qq
     swaylock          # 锁屏
     evince            # 文档查看器

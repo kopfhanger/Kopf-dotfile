@@ -1,0 +1,43 @@
+{
+  "auto_pull_interval_minutes": 5,
+  "git_enabled": true,
+  "git_path": null,
+  "git_provider": null,
+  "git_wsl_distro": null,
+  "autogit_enabled": false,
+  "autogit_use_ai_commit_messages": false,
+  "autogit_idle_threshold_seconds": 90,
+  "autogit_inactive_threshold_seconds": 30,
+  "auto_advance_inbox_after_organize": false,
+  "telemetry_consent": true,
+  "crash_reporting_enabled": true,
+  "analytics_enabled": true,
+  "anonymous_id": "b8ccf182-5b4d-49c2-ad80-0c08506778fb",
+  "release_channel": "alpha",
+  "automatic_update_checks_enabled": false,
+  "theme_mode": "system",
+  "ui_language": null,
+  "date_display_format": "friendly",
+  "always_show_scrollbars": null,
+  "note_width_mode": "normal",
+  "sidebar_type_pluralization_enabled": true,
+  "initial_h1_auto_rename_enabled": true,
+  "ai_features_enabled": true,
+  "default_ai_agent": "claude_code",
+  "default_ai_target": "agent:claude_code",
+  "ai_model_providers": null,
+  "ai_workspace_conversations": [
+    {
+      "archived": false,
+      "id": "ai-chat-1792755613361-69076a1b",
+      "model_id": null,
+      "target_id": null,
+      "title": "AI 聊天"
+    }
+  ],
+  "hide_gitignored_files": true,
+  "all_notes_show_pdfs": false,
+  "all_notes_show_images": false,
+  "all_notes_show_unsupported": false,
+  "multi_workspace_enabled": false
+}

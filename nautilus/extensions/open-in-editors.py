@@ -1,4 +1,4 @@
-# Nautilus right-click extension: Open in Zed / Open in Winc
+# Nautilus right-click extension: Open in Zed / Open in Winc / Open in VS Code
 #
 # Works on both NixOS (with nautilus-python) and Arch/CachyOS (python-nautilus).
 # Symlink to: ~/.local/share/nautilus-python/extensions/open-in-editors.py
@@ -10,6 +10,7 @@ from gi.repository import GLib, GObject, Nautilus
 EDITORS = [
     ("Zed", ("zeditor", "zed")),
     ("Winc", ("winc",)),
+    ("VS Code", ("code",)),
 ]
 
 

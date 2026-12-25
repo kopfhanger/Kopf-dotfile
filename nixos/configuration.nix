@@ -70,20 +70,7 @@
   # 设置时区
   time.timeZone = "Asia/Shanghai";
 
-  # 选择国际化属性
-  i18n.defaultLocale = "zh_CN.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "zh_CN.UTF-8";
-    LC_IDENTIFICATION = "zh_CN.UTF-8";
-    LC_MEASUREMENT = "zh_CN.UTF-8";
-    LC_MONETARY = "zh_CN.UTF-8";
-    LC_NAME = "zh_CN.UTF-8";
-    LC_NUMERIC = "zh_CN.UTF-8";
-    LC_PAPER = "zh_CN.UTF-8";
-    LC_TELEPHONE = "zh_CN.UTF-8";
-    LC_TIME = "zh_CN.UTF-8";
-  };
+  # 国际化与中文 locale 配置统一在 modules/chinese.nix 中管理
 
   # 配置X11中的按键映射
   services.xserver.xkb = {
@@ -126,6 +113,7 @@
     grub2
     # 系统级工具
     p7zip
+    ouch
     fastfetch
     btop
     fzf
@@ -134,13 +122,10 @@
     ripgrep
     jq
     udisks2
-    fishPlugins.tide
-    fishPlugins.fzf-fish
+    # tide / fzf.fish / bass 已在共享的 fish/ 目录中通过 Fisher 管理，避免重复与 pure 冲突
     fishPlugins.pisces
     fishPlugins.forgit
     fishPlugins.done
-    fishPlugins.bass
-    fishPlugins.pure
     adw-gtk3
     adwaita-qt
     xwayland-satellite
@@ -159,7 +144,7 @@
   # 自动系统更新
   system.autoUpgrade = {
     enable = true;
-    flake = "/etc/nixos";
+    flake = "/home/kopfhanger/workspace/Kopf-dotfile/nixos";
     flags = [ "--update-input" "nixpkgs" ];
     allowReboot = false;
   };
@@ -175,9 +160,17 @@
     auto-optimise-store = true;
     keep-outputs = true;
     keep-derivations = true;
-    substituters = [
+    # 本机所在网络国际出口被封锁：cache.nixos.org 不可达。保留它只会让每个
+    # 缓存里没有的路径都等 15s×5 次重试，并触发 nix-daemon 的
+    # "nix::Interrupted" 崩溃（Nix 2.34.9 的 bug）。
+    # 这里全部改用国内镜像（它们都镜像 cache.nixos.org）。
+    # 注意：nixpkgs 在 config/nix.nix 用 `mkAfter [ "https://cache.nixos.org/" ]`
+    # 把官方缓存追加回来，所以普通赋值删不掉，必须用 mkForce 覆盖。
+    # 以后换到能出国的网络，把 cache.nixos.org 加回列表并去掉 mkForce 即可。
+    substituters = pkgs.lib.mkForce [
       "https://mirrors.ustc.edu.cn/nix-channels/store?priority=10"
-      "https://cache.nixos.org/"
+      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=20"
+      "https://mirror.nju.edu.cn/nix-channels/store?priority=30"
     ];
     experimental-features = [ "nix-command" "flakes" ];
 

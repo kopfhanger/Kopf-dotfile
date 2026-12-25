@@ -36,10 +36,5 @@
   '';
 };
 
- programs.thunar.plugins = with pkgs; [
-   thunar-archive-plugin
-   thunar-volman
- ];
-
   # 系统级包已统一到 configuration.nix 的 environment.systemPackages
 }

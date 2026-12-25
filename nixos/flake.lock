@@ -1,17 +1,39 @@
 {
   "nodes": {
+    "antigravity-nix": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798096356,
+        "narHash": "sha256-Cs6LIcP+9TLC6nm02fWnl5eZ3v2Q61nMZBzRLLiJSq4=",
+        "ref": "refs/heads/master",
+        "rev": "6f2bbc4c32a6c028866d4c4f334cbca7b1768337",
+        "shallow": true,
+        "type": "git",
+        "url": "https://gh.dpik.top/https://github.com/jacopone/antigravity-nix.git"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://gh.dpik.top/https://github.com/jacopone/antigravity-nix.git"
+      }
+    },
     "deepseek-harness": {
       "inputs": {
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
-        "systems": "systems"
+        "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1791236005,
-        "narHash": "sha256-TYWbSSMU6Z0HhP9hjBEl6xppBa2fqDtDWKOP51ydtb0=",
+        "lastModified": 1798107491,
+        "narHash": "sha256-sSFkyIBgPVscWz/glyaWIkhMRjYS83EdVwhK/eWd1hQ=",
         "ref": "refs/heads/main",
-        "rev": "b66eb7b375b646600d183e0a59f38839d2e8ea9b",
-        "revCount": 910,
+        "rev": "05de6f96f33299c7579eca8fcf6fe1b43d9a5449",
+        "revCount": 1716,
         "type": "git",
         "url": "https://gh.dpik.top/https://github.com/moraxyc/deepseek-harness.nix"
       },
@@ -28,11 +50,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790898470,
-        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -43,7 +65,25 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems_2"
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_3"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -66,10 +106,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1791227480,
-        "narHash": "sha256-+lrD+sxc2RKUWXRBAcggn7uBCFeJgnV75jD/cz7gJRA=",
+        "lastModified": 1798081427,
+        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
         "ref": "master",
-        "rev": "aa23f720d022187228bc264f759aef6b80233bcf",
+        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
         "shallow": true,
         "type": "git",
         "url": "https://gh.dpik.top/https://github.com/nix-community/home-manager.git"
@@ -83,7 +123,7 @@
     },
     "nix-wpsoffice-cn": {
       "inputs": {
-        "flake-utils": "flake-utils",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -110,16 +150,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1789039487,
-        "narHash": "sha256-27JmTIBo6G5Vy/LN3XCf2T5GosCPzjWdP8xnWuKT3Gc=",
+        "lastModified": 1797992810,
+        "narHash": "sha256-nneXYIa+RHREpVfQXaAMREdpB5+CBBRjp/tdfwC8DuY=",
         "ref": "refs/heads/main",
-        "rev": "aa0e882c29b3080f1ba72f12749f3ee472dc6901",
+        "rev": "d32fc0a12c3fe56b4c1dec6aff6d5bdee44103a1",
         "shallow": true,
         "type": "git",
         "url": "https://gh.dpik.top/https://github.com/csoftware-arigpt/nixos-chatgpt.git"
       },
       "original": {
-        "rev": "aa0e882c29b3080f1ba72f12749f3ee472dc6901",
         "shallow": true,
         "type": "git",
         "url": "https://gh.dpik.top/https://github.com/csoftware-arigpt/nixos-chatgpt.git"
@@ -148,11 +187,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1790769526,
-        "narHash": "sha256-5AIVFLRcx8YAwbFTVPTs7YhwJH7JyHfAQsvXmpovcXI=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c9fe7d12cd78d1adcd12dd15e24432dde5b155a0",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -164,11 +203,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1791260994,
-        "narHash": "sha256-MFBjw66d4h06MvpW6lIl7RwarLteD0sk859CncGwb1Q=",
-        "rev": "151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1086391.151fa4e8ddfd/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -182,10 +221,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1791232579,
-        "narHash": "sha256-w41WEK3y1U2FMf/01iyYHJg1zbskNWEC588/8pK307c=",
+        "lastModified": 1798072407,
+        "narHash": "sha256-DGA/a9jHyTB1qAedgil4eMT6clkTAQgRlUFwGGxNM2g=",
         "ref": "refs/heads/main",
-        "rev": "4da7a84135070f92333968be9d1486edb7cf8e2b",
+        "rev": "4990542c2812b4edc6da6148cc95446eeb444096",
         "shallow": true,
         "type": "git",
         "url": "https://gh.dpik.top/https://github.com/noctalia-dev/noctalia.git"
@@ -198,6 +237,7 @@
     },
     "root": {
       "inputs": {
+        "antigravity-nix": "antigravity-nix",
         "deepseek-harness": "deepseek-harness",
         "home-manager": "home-manager",
         "nix-wpsoffice-cn": "nix-wpsoffice-cn",
@@ -209,6 +249,21 @@
       }
     },
     "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_2": {
       "locked": {
         "lastModified": 1776166891,
         "narHash": "sha256-bI8yrEGjrohR5hkQox7UrxDH7XqrYMwI8SL/LrJ1+S8=",
@@ -223,7 +278,7 @@
         "type": "github"
       }
     },
-    "systems_2": {
+    "systems_3": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -245,10 +300,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1791109428,
-        "narHash": "sha256-9Wlecihq1JF26Le4xw1q75pQ4z0Pw88rRmUjeHzQXjY=",
+        "lastModified": 1798110574,
+        "narHash": "sha256-R7wxfPpEVYhSjWjx75X/SZRQ/PT4WSd3/eDmKQtR3jo=",
         "ref": "refs/heads/master",
-        "rev": "4bbcd79d8104040a2e510f81199210070900ebcd",
+        "rev": "19962316b34b89461886609ae3bafcfaa2d896c7",
         "shallow": true,
         "type": "git",
         "url": "https://gh.dpik.top/https://github.com/youwen5/zen-browser-flake.git"

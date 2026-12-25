@@ -34,19 +34,19 @@ inputs = {
     url = "git+https://gh.dpik.top/https://github.com/Beriholic/nix-wpsoffice-cn.git?shallow=1";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+
+  # Google Antigravity（Base App / IDE / CLI）。复用本仓库 nixpkgs，
+  # 三个可执行文件分别是 antigravity、antigravity-ide 和 agy。
+  antigravity-nix = {
+    url = "git+https://gh.dpik.top/https://github.com/jacopone/antigravity-nix.git?shallow=1";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   deepseek-harness.url = "git+https://gh.dpik.top/https://github.com/moraxyc/deepseek-harness.nix";
 
-  # ChatGPT 桌面版的 Nix 打包。上游仓库始终跟随官方可变 URL `.../latest/`，
-  # 因而只能装到最新版；这里只借用它的打包逻辑，版本在 modules/chatgpt.nix
-  # 中固定为 26.903.71938。复用本仓库 nixpkgs，避免再拉一套闭包。
-  #
-  # 必须按 rev 钉死，不能跟 main：上游在 26.928 的提交里把内置 tectonic 的路径
-  # 从 resources/plugins/openai-bundled/plugins/latex/bin/tectonic 改成了
-  # resources/tectonic/tectonic，而 903 的 deb 用的是旧路径，跟 main 会让
-  # package.nix 里的 rm 找不到文件、编译直接失败。
-  # 下面的 rev 就是上游把 903 固定住的那次提交，其 package.nix 与 903 的结构匹配。
+  # ChatGPT 桌面版的 Nix 打包（直接跟随上游，复用本仓库 nixpkgs）。
   nixos-chatgpt = {
-    url = "git+https://gh.dpik.top/https://github.com/csoftware-arigpt/nixos-chatgpt.git?rev=aa0e882c29b3080f1ba72f12749f3ee472dc6901&shallow=1";
+    url = "git+https://gh.dpik.top/https://github.com/csoftware-arigpt/nixos-chatgpt.git?shallow=1";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 };
@@ -74,7 +74,9 @@ inputs = {
          home-manager.useUserPackages = true;
          home-manager.sharedModules = [ inputs.noctalia.homeModules.default ];
          home-manager.users.kopfhanger = import ./home.nix;
-         home-manager.extraSpecialArgs = inputs;
+         # 保留原先直接把各个 flake 输入作为模块参数传下去的写法，
+         # 同时额外提供 inputs 本身，方便 home.nix 用 inputs.<name> 引包。
+         home-manager.extraSpecialArgs = inputs // { inherit inputs; };
         }
 
         # 显式列出系统模块，避免新增文件被动态导入后产生未审查的系统变更。

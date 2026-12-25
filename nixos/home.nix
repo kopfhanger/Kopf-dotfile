@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
+let
+  antigravity = inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   # Home Manager 现在自带 programs.noctalia 模块，会和下面通过
   # home-manager.sharedModules 引入的 noctalia 官方模块重复声明同名选项。
@@ -12,14 +15,14 @@
   home.homeDirectory = "/home/kopfhanger";
 
   # 让 NixOS 的 Niri 会话直接使用仓库中的模块化配置。
-  home.file.".config/niri".source = ../niri_nix;
+  home.file.".config/niri".source = ../niri;
 
-  # Noctalia v5 由 Home Manager 管理配置和包；仅在 Niri 会话中由 KDL 启动，
-  # 因此登录 GNOME 时不会额外启动一套 shell。
+  # Noctalia v5 仅由 Home Manager 安装包（在 Niri 会话中由 KDL 启动，
+  # 因此登录 GNOME 时不会额外启动一套 shell）；
+  # 配置文件 ~/.config/noctalia 直接软链到仓库 ../noctalia，便于双机共享且避免 HM 冲突。
   programs.noctalia = {
     enable = true;
     systemd.enable = false;
-    settings = ../noctalia/config.toml;
   };
 
   home.packages = with pkgs;[
@@ -29,7 +32,7 @@
     qq                # qq
     swaylock          # 锁屏
     evince            # 文档查看器
-    # obsidian          # 笔记管理软件
+    obsidian          # 笔记管理软件
     thunderbird       # 邮件
     # drawio            # 绘图工具
     texliveFull       # latex
@@ -53,19 +56,19 @@
     inkscape
     blender
     libreoffice-stable
-    # lutris
-    # protonplus
-    # umu-launcher
+    lutris
+    protonplus
+    umu-launcher
     nix-output-monitor
     freefilesync
     microsoft-edge
     google-chrome
     obs-studio
     # zotero
-    # xournalpp
+    xournalpp
     wpsoffice-cn
     pdfarranger
-    # freecad
+    freecad
     julia
     # paraview
     wechat-uos
@@ -76,17 +79,25 @@
     zathura
     tinymist
     typst
-    wechat-uos
+    telegram-desktop
 
     # Tolaria：Markdown 知识库桌面应用（官方 AppImage 包装，定义见 ./pkgs/tolaria.nix）
     (pkgs.callPackage ./pkgs/tolaria.nix { })
+
+    # Winc：桌面文本/代码编辑器（官方 AppImage 包装，定义见 ./pkgs/winc.nix）
+    (pkgs.callPackage ./pkgs/winc.nix { })
+
+    # Google Antigravity：Base App、IDE 与 CLI（打包见 flake 输入 antigravity-nix）
+    antigravity.default
+    antigravity.google-antigravity-ide
+    antigravity.google-antigravity-cli
   ];
 
   programs.nh = {
     enable = true;
     clean.enable = true;
     clean.extraArgs = "--keep-since 4d --keep 3";
-   flake = "/etc/nixos/"; # 为您设置 NH_OS_FLAKE 环境变量
+   flake = "/home/kopfhanger/workspace/Kopf-dotfile/nixos"; # 为您设置 NH_OS_FLAKE 环境变量
   };
 
   # programs.vscode.enable = true;    # 代码编辑器

@@ -83,7 +83,8 @@
          ~/.local/share/nautilus-python/extensions/open-in-editors.py
      nautilus -q
      ```
-6. **以台式机为准检查并纳入此前暂缓的三项配置**
+6. **以台式机为准检查并纳入此前暂缓的四项配置**
+   - **`noctalia/config.toml`（bar 及组件设置以台式机为准）**：Noctalia 的 bar（`[bar.*]`、`[widget.*]` 等）配置应**以台式机 CachyOS 的实际设置为准**，让仓库和笔记本去贴合台式机（而不是让台式机贴合仓库/笔记本）；对比台式机本地 `~/.config/noctalia/` 后，以台式机版本覆盖更新仓库的 `noctalia/config.toml` 并确保软链指向仓库。
    - **`rio/`**：对比台式机 `~/.config/rio/` 与仓库 `rio/config.toml`，以台式机配置为准更新仓库并确保软链生效。
    - **`fcitx5/`**：检查台式机 `~/.config/fcitx5/`（如 `profile`、`conf/`），只纳入纯配置，忽略缓存/词库/运行时状态。
    - **`com.tolaria.app/settings.json`**：对比台式机本地 Tolaria 设置，仅跟踪 `settings.json`，忽略 `window-state.json` 和与机器路径绑定的 `vaults.json`。
@@ -93,7 +94,7 @@
 ## 请台式机 Antigravity 进一步思考与审查的要点
 
 1. **`fuzzel` 主题**：检查台式机是否存在 `~/.config/fuzzel/themes/noctalia` 或自定义 `fuzzel.ini`。若在用，考虑纳入仓库并在 `niri/binds.kdl` 恢复主题参数；否则保持默认 `fuzzel`。
-2. **`noctalia/config.toml` 漂移检查**：对比台式机本地 `~/.config/noctalia/` 是否比仓库更新或存在 `noctalia-config.toml` 差异，确认两机是否需要统一更新 `noctalia/config.toml`。
+2. **`noctalia/config.toml`（从台式机反向同步到仓库）**：对比台式机本地 `~/.config/noctalia/`（尤其是 bar 与 widget 设置）与仓库 `noctalia/config.toml`，**以台式机设置为主更新仓库**，并留意笔记本专属组件（例如 `battery`，无电池设备会自动隐藏）是否兼容。
 3. **跨机命令与桌面配置实测**：
    - 核对 `yazi/yazi.toml` 中各 opener（尤其是 `bennu`、`zed`/`zeditor`、`winc`、`loupe`、`ouch`、`satty`）在台式机上的实际可执行性。
    - 核对 `zed/settings.json`（确认 `clangd`、`clang-format`、`ruff`、`tinymist` 等在台式机正常工作）。

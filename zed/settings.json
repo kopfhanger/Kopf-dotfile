@@ -173,7 +173,6 @@
         "clangd": {
             // "arguments": ["-background-index", "-compile-commands-dir=build"],
             "binary": {
-                "path": "/usr/bin/clangd",
                 "arguments": ["--function-arg-placeholders=1"],
             },
             "initialization_options": {

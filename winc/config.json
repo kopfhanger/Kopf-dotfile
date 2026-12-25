@@ -1,0 +1,22 @@
+{
+  "editor": {
+    "font": "Maple Mono NF",
+    "fontLigatures": true
+  },
+  "terminal": {
+    "enabled": true
+  },
+  "git": {
+    "enabled": true
+  },
+  "keyboard": {
+    "keymap": "vscode"
+  },
+  "lsp": {
+    "enabled": true
+  },
+  "plugins": {
+    "enabled": true
+  },
+  "darkTheme": "winc-night"
+}

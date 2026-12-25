@@ -1,6 +1,5 @@
 // ====================================================================
-// Niri 配置文件 (Arch Linux 版本)
-// 基于原 NixOS 配置改编
+// Niri 统一配置（NixOS 笔记本 + CachyOS 台式机共享）
 // ====================================================================
 // 文件引用
 include "input.kdl"
@@ -10,8 +9,6 @@ include "outputs.kdl"
 
 // 禁用客户端侧装饰 (CSD) 偏好
 prefer-no-csd
-
-
 
 // ================ 光标样式 ================
 cursor {
@@ -24,7 +21,7 @@ cursor {
 // ================ 背景墙纸与概览 (Noctalia) ================
 // 设置常规墙纸在背景层
 layer-rule {
-    match namespace="^noctalia-wallpaper*"
+    match namespace="^noctalia-wallpaper"
     place-within-backdrop true
 }
 
@@ -36,9 +33,7 @@ overview {
 }
 
 // ================ 启动时自动运行的程序 ================
-// Noctalia 启动项 (Arch Linux 适配)
 spawn-at-startup "noctalia" "--daemon"
-// spawn-at-startup "utools" "-d"
 
 // ================ 环境变量设置 ================
 environment {
@@ -52,11 +47,6 @@ environment {
     // 终端设置
     TERM "foot"
     TERMINAL "foot"
-
-    // 输入法 (如果需要)
-    // GTK_IM_MODULE "fcitx5"
-    // QT_IM_MODULE "fcitx5"
-    // XMODIFIERS "@im=fcitx5"
 }
 
 // ================ 工作区定义 ================
@@ -64,8 +54,7 @@ workspace "a" { }
 workspace "b" { }
 workspace "c" { }
 
-
-// ================ Noctalia 窗口规则 ================
+// ================ 窗口规则 ================
 
 // 默认窗口规则
 window-rule {

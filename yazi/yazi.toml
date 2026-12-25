@@ -8,20 +8,20 @@ show_hidden = false
 
 [opener]
 folder = [
-  { run = 'hyprctl dispatch exec "[float; size 60% 60%; center 1] nemo" "$1"', orphan = true, desc = "nemo", for = "linux" },
-  { run = '''fish -c "nvim "$1""''', block = true, desc = "neovim", for = "linux" },
-  { run = 'kitty --detach nvim "$@"', orphan = true, desc = "neovim (detached)", for = "linux" },
-  { run = '''fish -c "lazygit -p "$1""''', block = true, desc = "lazygit", for = "linux" },
-  { run = 'codium  "$@"', orphan = true, desc = "vscodium", for = "linux" },
-  { run = 'kitty "$@"', orphan = true, desc = "kitty", for = "linux" },
+  { run = 'sh -c "command -v bennu >/dev/null && exec bennu \"\$@\" || exec nautilus \"\$@\"" _ "$@"', orphan = true, desc = "bennu / nautilus", for = "linux" },
+  { run = 'foot -D "$1"', orphan = true, desc = "foot", for = "linux" },
+  { run = 'nvim "$@"', block = true, desc = "neovim", for = "linux" },
+  { run = 'sh -c "command -v zeditor >/dev/null && exec zeditor \"\$@\" || exec zed \"\$@\"" _ "$@"', orphan = true, desc = "zed", for = "linux" },
+  { run = 'winc "$@"', orphan = true, desc = "winc", for = "linux" },
+  { run = 'lazygit -p "$1"', block = true, desc = "lazygit", for = "linux" },
   { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
 ]
 
 text = [
   { run = '$EDITOR "$@"', block = true, desc = "$EDITOR", for = "linux" },
   { run = 'nvim "$@"', block = true, desc = "neovim", for = "linux" },
-  { run = 'kitty --detach nvim "$@"', block = true, desc = "neovim (detached)", for = "linux" },
-  { run = 'codium  "$@"', orphan = true, desc = "vscodium", for = "linux" },
+  { run = 'sh -c "command -v zeditor >/dev/null && exec zeditor \"\$@\" || exec zed \"\$@\"" _ "$@"', orphan = true, desc = "zed", for = "linux" },
+  { run = 'winc "$@"', orphan = true, desc = "winc", for = "linux" },
   { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
 ]
 
@@ -33,21 +33,21 @@ document = [
 
 image = [
   { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'qimgv "$@"', orphan = true, desc = "qimgv", for = "linux" },
-  { run = 'krita "$@"', orphan = true, desc = "krita", for = "linux" },
+  { run = 'loupe "$@"', orphan = true, desc = "loupe", for = "linux" },
+  { run = 'gimp "$@"', orphan = true, desc = "gimp", for = "linux" },
   { run = 'satty --filename "$@"', orphan = true, desc = "satty", for = "linux" },
 ]
 
 video = [
   { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'mpv "$@"', orphan = true, desc = "mpv", for = "linux" },
   { run = 'vlc "$@"', orphan = true, desc = "vlc", for = "linux" },
+  { run = 'mpv "$@"', orphan = true, desc = "mpv", for = "linux" },
 ]
 
 audio = [
   { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'mpv "$@"', orphan = true, desc = "mpv", for = "linux" },
   { run = 'vlc "$@"', orphan = true, desc = "vlc", for = "linux" },
+  { run = 'mpv "$@"', orphan = true, desc = "mpv", for = "linux" },
 ]
 
 extract = [

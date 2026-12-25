@@ -1,0 +1,23 @@
+// ================ 显示输出配置 ================
+// 笔记本内屏（硬件描述来自 `niri msg outputs`）
+output "BOE 0x0AC1 Unknown" {
+    mode "2560x1600@120.001"
+    scale 1.25
+    position x=0 y=0
+}
+
+// 台式机双 4K 显示器
+// TODO: 在台式机 CachyOS 上运行 `niri msg outputs`，将下面的 "DP-1" / "DP-3"
+// 替换为第一行引号内的硬件描述（"厂商 型号 序列号"），
+// 避免笔记本外接 DP/HDMI 显示器时与台式机接口名撞名。
+output "DP-1" {
+    mode "3840x2160@60.000"  // 4K 60Hz 主显示器
+    scale 1.25               // 125% 缩放
+    position x=3072 y=0      // 位于右侧
+}
+
+output "DP-3" {
+    mode "3840x2160@59.982"  // 4K 60Hz 副显示器
+    scale 1.25               // 125% 缩放
+    position x=0 y=0         // 位于左侧
+}
